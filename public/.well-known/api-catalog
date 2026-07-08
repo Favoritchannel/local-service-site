@@ -1,0 +1,62 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://example.com/.well-known/mcp/server-card.json",
+      "service-desc": [
+        {
+          "href": "https://example.com/.well-known/mcp/server-card.json",
+          "type": "application/json",
+          "title": "MCP Server Card (declarative) describing Acme Cleaning Co Cleaning Services business endpoints and capabilities for AI agents"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://example.com/llms.txt",
+          "type": "text/markdown",
+          "title": "LLM-friendly business profile, contact, hours, service area, pricing and FAQ"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://example.com/llms-full.txt",
+          "type": "text/markdown",
+          "title": "Full content corpus of every public page concatenated for single-fetch context"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://example.com/",
+          "type": "text/html",
+          "title": "Public homepage; if it returns 200 the agent contact surface is up"
+        }
+      ]
+    },
+    {
+      "anchor": "https://example.com/.well-known/agent-skills/index.json",
+      "service-desc": [
+        {
+          "href": "https://example.com/.well-known/agent-skills/index.json",
+          "type": "application/json",
+          "title": "Agent Skills Discovery index (RFC v0.2.0) listing documentation-link and contact-handoff skills"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://example.com/auth.md",
+          "type": "text/markdown",
+          "title": "How AI agents should hand off to a human — no OAuth registration required, contact path is phone/text"
+        }
+      ]
+    },
+    {
+      "anchor": "https://example.com/sitemap.xml",
+      "service-desc": [
+        {
+          "href": "https://example.com/sitemap.xml",
+          "type": "application/xml",
+          "title": "Canonical sitemap of all indexable public pages"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ──────────────────────────────────────────────────────────────
+   Design tokens. TODO: swap the palette below for your own brand.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand — deep velvet plum + pink-lavender accents */
+  --brand: #4a314d;
+  --brand-deep: #331c36;
+  --brand-soft: #ba99bb;
+  --brand-fixed: #debcdf;
+  --brand-fixed-bright: #fbd7fb;
+
+  /* Accents */
+  --accent-plum: #1e1b18;
+  --accent-mauve: #715573;
+  --accent-beige: #f5ece7;
+  --accent-beige-soft: #fbf2ed;
+
+  /* Surfaces — vellum cream */
+  --bg: #fff8f5;
+  --surface: #fff8f5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fbf2ed;
+  --surface-container: #f5ece7;
+  --surface-container-high: #efe6e2;
+  --surface-container-highest: #e9e1dc;
+
+  /* Text */
+  --ink: #1e1b18;
+  --ink-soft: #4c444b;
+  --muted: #7d747c;
+  --muted-light: #cfc3cb;
+
+  /* Lines */
+  --border: #efe6e2;
+  --border-strong: #cfc3cb;
+  --outline: #7d747c;
+  --outline-variant: #cfc3cb;
+
+  /* Functional */
+  --success: #6b8e5a;
+  --star: #d4a84a;
+  --error: #ba1a1a;
+
+  /* Shadows — plum-tinted */
+  --shadow-soft: 0 12px 32px rgba(74, 49, 77, 0.06);
+  --shadow-elevated: 0 24px 48px -16px rgba(74, 49, 77, 0.18);
+  --shadow-glass: 0 8px 32px rgba(74, 49, 77, 0.08);
+
+  /* Layout */
+  --shell-max: 1280px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-fixed: var(--brand-fixed);
+  --color-brand-fixed-bright: var(--brand-fixed-bright);
+
+  --color-accent-plum: var(--accent-plum);
+  --color-accent-mauve: var(--accent-mauve);
+  --color-accent-beige: var(--accent-beige);
+  --color-accent-beige-soft: var(--accent-beige-soft);
+
+  --color-success: var(--success);
+  --color-star: var(--star);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-libre-caslon), Georgia, "Times New Roman", serif;
+  --font-fraunces: var(--font-libre-caslon), Georgia, serif;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand-fixed);
+  color: var(--brand-deep);
+}
+
+/* ─────────────────────────────────────────
+   Typography primitives
+   ───────────────────────────────────────── */
+.text-display {
+  font-family: var(--font-libre-caslon), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+}
+
+.text-display-italic {
+  font-family: var(--font-libre-caslon), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.text-eyebrow {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* ─────────────────────────────────────────
+   Layout primitives
+   ───────────────────────────────────────── */
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.hairline {
+  height: 1px;
+  background: var(--outline-variant);
+  width: 100%;
+  opacity: 0.4;
+}
+
+/* ─────────────────────────────────────────
+   Glassmorphism
+   ───────────────────────────────────────── */
+.glass {
+  background: rgba(255, 248, 245, 0.7);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(74, 49, 77, 0.08);
+}
+
+.glass-dark {
+  background: rgba(30, 27, 24, 0.6);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Skip backdrop-filter on small screens (paint perf) */
+@media (max-width: 640px) {
+  .glass {
+    background: rgba(255, 248, 245, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .glass-dark {
+    background: rgba(30, 27, 24, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Buttons — rounded-full pill (V&V default)
+   ───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 28px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--brand-deep);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--outline-variant);
+}
+.btn-outline:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.btn-dark {
+  background: var(--accent-plum);
+  color: #ffffff;
+}
+.btn-dark:hover { background: var(--brand-deep); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: transparent;
+}
+.btn-ghost:hover { color: var(--brand); }
+
+.btn-on-dark {
+  background: var(--brand-fixed);
+  color: var(--brand-deep);
+}
+.btn-on-dark:hover {
+  background: var(--brand-fixed-bright);
+  box-shadow: 0 12px 32px rgba(251, 215, 251, 0.18);
+}
+
+.btn-sm {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 11px;
+}
+
+/* ─────────────────────────────────────────
+   Focus rings — visible plum on both light & dark
+   ───────────────────────────────────────── */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────
+   Form fields — minimalist underline style
+   ───────────────────────────────────────── */
+.field {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--surface-container-low);
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.field:hover {
+  border-bottom-color: var(--brand-soft);
+  background: var(--accent-beige-soft);
+}
+.field:focus {
+  border-bottom-color: var(--brand);
+  border-bottom-width: 2px;
+  outline: none;
+  background: var(--surface-container-lowest);
+}
+
+.field-textarea {
+  height: auto;
+  min-height: 140px;
+  padding: 16px;
+  resize: vertical;
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+
+/* ─────────────────────────────────────────
+   Section rhythm — luxury whitespace
+   ───────────────────────────────────────── */
+section[data-section] { padding-block: clamp(80px, 11vw, 144px); }
+
+/* ─────────────────────────────────────────
+   Reveal on scroll (IntersectionObserver-driven)
+   ───────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-fade-in] {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeIn 700ms ease 100ms forwards;
+  }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: none; }
+}
+
+/* Reduce motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal.is-visible {
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Tabular numerals
+   ───────────────────────────────────────── */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ─────────────────────────────────────────
+   Prose for blog
+   ───────────────────────────────────────── */
+.prose-content {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--brand-deep);
+  --tw-prose-links: var(--brand);
+  --tw-prose-bold: var(--brand-deep);
+  --tw-prose-quotes: var(--brand);
+  --tw-prose-bullets: var(--brand-soft);
+}
+
+.prose-content h1,
+.prose-content h2,
+.prose-content h3 {
+  font-family: var(--font-libre-caslon), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.prose-content p,
+.prose-content li {
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────
+   Decorative pink-lavender accent halo
+   ───────────────────────────────────────── */
+.halo-pink {
+  position: relative;
+  isolation: isolate;
+}
+.halo-pink::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  background: radial-gradient(60% 60% at 50% 40%, rgba(251, 215, 251, 0.6) 0%, rgba(222, 188, 223, 0.2) 35%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hairline divider variant */
+.divider-pink {
+  height: 1px;
+  width: 64px;
+  background: linear-gradient(90deg, var(--brand-fixed), var(--brand-fixed-bright));
+}

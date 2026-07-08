@@ -1,0 +1,75 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card-v1.json",
+  "serverInfo": {
+    "name": "acme-cleaning",
+    "displayName": "Acme Cleaning Co Cleaning Services",
+    "version": "1.0.0",
+    "description": "Your City-based house & upholstery cleaning specialists serving the Your City your area. This MCP Server Card is currently declarative (documentation-only) — agents should consult the linked documentation and skills index for current service, pricing and availability information.",
+    "vendor": "Acme Cleaning Co Cleaning Services",
+    "homepage": "https://example.com/",
+    "license": "proprietary"
+  },
+  "businessInfo": {
+    "legalName": "Acme Cleaning Co Services LLC",
+    "phone": "+12534207879",
+    "address": {
+      "streetAddress": "701 5th Ave",
+      "addressLocality": "Your City",
+      "addressRegion": "WA",
+      "postalCode": "98104",
+      "addressCountry": "US"
+    },
+    "hours": {
+      "monday": "08:00-17:00",
+      "tuesday": "08:00-17:00",
+      "wednesday": "08:00-17:00",
+      "thursday": "08:00-17:00",
+      "friday": "08:00-17:00",
+      "saturday": "08:00-17:00",
+      "sunday": "closed"
+    },
+    "serviceArea": [
+      "Your City, WA",
+      "Your City, WA",
+      "Redmond, WA",
+      "Kirkland, WA",
+      "Issaquah, WA",
+      "Sammamish, WA",
+      "Bothell, WA",
+      "Mercer Island, WA",
+      "Newcastle, WA",
+      "Renton, WA",
+      "Burien, WA"
+    ]
+  },
+  "transport": null,
+  "capabilities": {
+    "tools": [],
+    "resources": [
+      {
+        "uri": "https://example.com/llms.txt",
+        "name": "Business summary",
+        "mimeType": "text/markdown",
+        "description": "Compact business profile: services, contact, hours, service area, pricing, FAQs, trust signals"
+      },
+      {
+        "uri": "https://example.com/llms-full.txt",
+        "name": "Full content corpus",
+        "mimeType": "text/markdown",
+        "description": "Concatenated content of all public pages — single-fetch context for AI agents"
+      },
+      {
+        "uri": "https://example.com/sitemap.xml",
+        "name": "Sitemap",
+        "mimeType": "application/xml",
+        "description": "Canonical list of indexable URLs"
+      }
+    ],
+    "skills": "https://example.com/.well-known/agent-skills/index.json"
+  },
+  "contact": {
+    "phone": "+12534207879",
+    "preferredHandoff": "phone-or-sms",
+    "quoteForm": "https://example.com/contact"
+  }
+}

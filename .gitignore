@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Client raw source media — too large for GitHub
+Media/
+
+# Old WP-site backups
+backup-live-site-*/
+backup-live-site-*.zip
+
+# Local credentials for scripts
+scripts/.gsc-credentials/
+
+# Binary images excluded from the showcase repo (add your own; SVGs kept)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.avif
+*.gif

@@ -1,0 +1,10 @@
+{
+  "resource": "https://example.com",
+  "authorization_servers": [],
+  "scopes_supported": [],
+  "bearer_methods_supported": [],
+  "resource_documentation": "https://example.com/auth.md",
+  "resource_signing_alg_values_supported": [],
+  "resource_name": "Acme Cleaning Co Cleaning Services public marketing surface",
+  "note": "This site exposes only public marketing content (llms.txt, llms-full.txt, sitemap.xml, MCP server card, agent skills index, per-page markdown). There are no OAuth-protected resources. authorization_servers is intentionally empty. See /auth.md for the full agent contract."
+}

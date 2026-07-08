@@ -1,0 +1,27 @@
+# Don't upload source media to Vercel — only /public/images is needed
+Media/
+**/*.HEIC
+**/*.MOV
+**/*.mov
+**/*.docx
+
+# Logs and local-only files
+install.log
+*.log
+.env.local
+.env*.local
+
+# Build artifacts
+.next/
+node_modules/
+out/
+
+# Docs are not part of the deploy
+docs/AI_IMAGE_PROMPTS.md
+HANDOFF.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store

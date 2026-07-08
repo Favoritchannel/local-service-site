@@ -1,0 +1,17 @@
+{
+  "issuer": "https://example.com",
+  "authorization_endpoint": "https://example.com/auth.md",
+  "token_endpoint": "https://example.com/auth.md",
+  "jwks_uri": "https://example.com/auth.md",
+  "scopes_supported": [],
+  "response_types_supported": ["none"],
+  "grant_types_supported": [],
+  "token_endpoint_auth_methods_supported": ["none"],
+  "service_documentation": "https://example.com/auth.md",
+  "agent_auth": {
+    "register_uri": null,
+    "supported_identity_types": [],
+    "supported_credential_types": [],
+    "note": "This site has no protected resources for public agents. No OAuth flows are implemented. See /auth.md for guidance on how AI agents should hand off to a human via phone, SMS or web form."
+  }
+}

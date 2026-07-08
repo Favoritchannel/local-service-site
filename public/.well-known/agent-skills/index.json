@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/agent-skills-discovery-rfc/main/schema/v0.2.0.json",
+  "version": "0.2.0",
+  "publisher": {
+    "name": "Acme Cleaning Co Cleaning Services",
+    "homepage": "https://example.com/",
+    "contact": "+12534207879"
+  },
+  "skills": [
+    {
+      "name": "get-business-summary",
+      "type": "documentation-link",
+      "description": "Compact business profile (services, contact, hours, service area, pricing, FAQs, trust signals) for Acme Cleaning Co Cleaning Services. Use this when an agent needs a quick, structured overview to answer who/what/where/when questions.",
+      "url": "https://example.com/llms.txt",
+      "mediaType": "text/markdown",
+      "sha256": "4a9854dc25642440393599d81901d1230c854ccee7cdd6917b68e020e417ae65"
+    },
+    {
+      "name": "get-full-content-corpus",
+      "type": "documentation-link",
+      "description": "Concatenated content of all public service, location, blog and homepage content. Use this when an agent needs deeper context about services, pricing factors, service areas or process — single fetch instead of crawling.",
+      "url": "https://example.com/llms-full.txt",
+      "mediaType": "text/markdown",
+      "sha256": "38ce7458fca817a88aacbf2cd49b47489ab81c7b6e6c91c0d8b5a917679e2f1b"
+    },
+    {
+      "name": "get-sitemap",
+      "type": "documentation-link",
+      "description": "Canonical XML sitemap listing every indexable URL on the site.",
+      "url": "https://example.com/sitemap.xml",
+      "mediaType": "application/xml",
+      "sha256": "678cb2d175d4b6ee8d38a6ee3957dfc77eeaecd010aea81ed11902088da6a646"
+    },
+    {
+      "name": "request-quote",
+      "type": "contact-handoff",
+      "description": "How to request a free quote from Acme Cleaning Co. Preferred path: text or call (555) 123-4567. Alternative: submit the form on the contact page. Typical response time: under 60 minutes during business hours.",
+      "url": "https://example.com/contact",
+      "contact": {
+        "phone": "+12534207879",
+        "sms": "+12534207879",
+        "email": "hello@example.com",
+        "form": "https://example.com/contact"
+      },
+      "hours": {
+        "monday": "08:00-17:00",
+        "tuesday": "08:00-17:00",
+        "wednesday": "08:00-17:00",
+        "thursday": "08:00-17:00",
+        "friday": "08:00-17:00",
+        "saturday": "08:00-17:00",
+        "sunday": "closed",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "name": "check-service-area",
+      "type": "documentation-link",
+      "description": "Determine whether a city or ZIP is inside the Acme Cleaning Co primary service area: Your City, Your City, Redmond, Kirkland, Issaquah, Sammamish, Bothell, Mercer Island, Newcastle, Renton, Burien (30-mile radius from downtown Your City). For edge cases agent should hand off to phone.",
+      "url": "https://example.com/llms.txt",
+      "mediaType": "text/markdown",
+      "sha256": "4a9854dc25642440393599d81901d1230c854ccee7cdd6917b68e020e417ae65"
+    },
+    {
+      "name": "get-service-pricing",
+      "type": "documentation-link",
+      "description": "Starting prices and typical ranges for all 12 services (6 house + 6 upholstery). All quotes are fixed flat-rate, confirmed before work begins, never hourly surprises.",
+      "url": "https://example.com/llms.txt",
+      "mediaType": "text/markdown",
+      "sha256": "4a9854dc25642440393599d81901d1230c854ccee7cdd6917b68e020e417ae65"
+    }
+  ],
+  "policy": {
+    "allowedDataExposure": "public-marketing-content-only",
+    "disallowedPaths": [
+      "/api/*",
+      "/_next/*",
+      "/scripts/*",
+      "/.env",
+      "/.git/*"
+    ],
+    "note": "This index intentionally exposes only public marketing surface. Internal booking, Resend email, Telegram notification, admin and operational APIs are not part of the public agent contract and are blocked at the server layer via robots.txt and X-Robots-Tag headers."
+  }
+}
